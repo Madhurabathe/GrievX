@@ -11,6 +11,15 @@
     animation: tilt 10s ease-in-out infinite;
   }
   
+  .animate-gradient {
+    animation: gradient 3s ease infinite;
+    background-size: 200% 200%;
+  }
+  
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  
   .perspective-1000 {
     perspective: 1000px;
   }
@@ -56,5 +65,23 @@
   }
   50% {
     transform: rotateY(5deg) rotateX(-2deg);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }

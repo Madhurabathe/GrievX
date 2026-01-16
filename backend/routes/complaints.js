@@ -1,8 +1,11 @@
 import express from 'express'
-import { createComplaint, getMyComplaints, getAllComplaints, updateComplaintStatus, addRating, sendMessage, addChatMessage, getComplaintById } from '../controllers/complaintControllers.js'
+import { createComplaint, getMyComplaints, getAllComplaints, updateComplaintStatus, addRating, sendMessage, addChatMessage, getComplaintById, getPublicStats } from '../controllers/complaintControllers.js'
 import { isAuthenticatedUser, authorizedRoles } from '../middlewares/auth.js'
 
 const router = express.Router();
+
+// public stats (no auth required)
+router.route('/complaints/stats/public').get(getPublicStats);
 
 // create complaint (citizen)
 router.route('/complaints').post(isAuthenticatedUser, createComplaint);

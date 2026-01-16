@@ -35,20 +35,12 @@ export default function Home() {
     (async () => {
       try {
         const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
-        const res = await fetch(`${API}/api/v1/complaints`, {
-          credentials: "include",
-        });
+        const res = await fetch(`${API}/api/v1/complaints/stats/public`);
         const data = await res.json();
-        const complaints = data.complaints || [];
-
-        setImpactStats({
-          total: complaints.length,
-          resolved: complaints.filter(c => c.status === "Resolved").length,
-          active: complaints.filter(c => c.status !== "Resolved").length,
-          citizens: new Set(
-            complaints.map(c => c.userId || c.email).filter(Boolean)
-          ).size,
-        });
+        
+        if (data.success && data.stats) {
+          setImpactStats(data.stats);
+        }
       } catch (err) {
         console.error(err);
       } finally {
@@ -69,71 +61,83 @@ export default function Home() {
       <main className="relative z-10 max-w-7xl mx-auto px-6 py-24">
 
         {/* HERO */}
-        <div className="text-center mb-32">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2 mb-8">
-            <FaStar className="text-blue-400 text-sm" />
+        <br /><br /><br /><br /><br />
+        <div className="text-center mb-32 perspective-1000">
+          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2 mb-8 hover:scale-110 hover:bg-blue-500/20 transition-all duration-500 animate-float">
+            <FaStar className="text-blue-400 text-sm animate-spin-slow" />
             <span className="text-blue-300 text-sm font-medium">
               Trusted by Citizens
             </span>
           </div>
 
-          <h1 className="text-6xl md:text-7xl font-extrabold text-white mb-8 leading-tight">
+          <h1 className="text-6xl md:text-7xl font-extrabold text-white mb-8 leading-tight transform-gpu hover:scale-105 transition-transform duration-700">
             Empower Your
-            <span className="block bg-gradient-to-r from-blue-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent animate-gradient">
+            <span className="block bg-gradient-to-r from-blue-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent animate-gradient hover:scale-110 transition-transform duration-500 inline-block">
               Community
             </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-12 leading-relaxed">
+          <p className="text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-12 leading-relaxed hover:text-white transition-colors duration-500">
             A smarter way to report, track, and resolve civic issues.
             <br />
-            <span className="text-blue-400 font-semibold">
-              Transparent. Accountable. Fast.
+            <span className="text-blue-400 font-semibold hover:text-blue-300 transition-colors">
+              YOUR VOICE MATTERS !
             </span>
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <button
               onClick={() => navigate("/login")}
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-4 rounded-xl font-semibold shadow-xl hover:scale-105 transition"
+              className="group inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-4 rounded-xl font-semibold shadow-xl hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-110 hover:-translate-y-2 transition-all duration-500 relative overflow-hidden"
             >
-              <FaCamera />
-              File a Complaint
-              <FaArrowRight />
+              <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <FaCamera className="relative z-10 group-hover:rotate-12 transition-transform duration-300" />
+              <span className="relative z-10">File a Complaint</span>
+              <FaArrowRight className="relative z-10 group-hover:translate-x-2 transition-transform duration-300" />
             </button>
 
             <button
               onClick={() => navigate("/track")}
-              className="inline-flex items-center gap-3 border border-blue-400/40 text-blue-300 px-8 py-4 rounded-xl font-semibold hover:bg-blue-500/10 transition whitespace-nowrap"
+              className="group inline-flex items-center gap-3 border-2 border-blue-400/40 text-blue-300 px-8 py-4 rounded-xl font-semibold hover:bg-blue-500/20 hover:border-blue-400 hover:scale-110 hover:-translate-y-2 transition-all duration-500 whitespace-nowrap relative overflow-hidden"
             >
-              Track Status
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-violet-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <span className="relative z-10">Track Status</span>
             </button>
           </div>
-        </div>
+        </div><br /><br /><br />
 
         {/* REPORT ISSUE */}
         <div className="flex justify-center mb-32 perspective-2000">
-          <div className="w-full max-w-4xl bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-blue-500/40 rounded-3xl shadow-2xl hover:shadow-blue-500/70 px-10 py-16 text-center transform hover:scale-110 hover:rotate-y-12 transition-all duration-700 preserve-3d animate-tilt">
-            <div className="mx-auto mb-8 w-20 h-20 flex items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-violet-500 shadow-2xl animate-float transform hover:rotate-180 transition-transform duration-700">
-              <FaCamera className="text-3xl text-white" />
+          <div className="group w-full max-w-4xl bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-blue-500/40 rounded-3xl shadow-2xl hover:shadow-blue-500/70 px-10 py-16 text-center transform hover:scale-105 hover:-translate-y-4 transition-all duration-700 preserve-3d relative overflow-hidden">
+            {/* Animated background particles */}
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+              <div className="absolute top-10 left-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl animate-pulse" />
+              <div className="absolute bottom-10 right-10 w-40 h-40 bg-violet-500/20 rounded-full blur-2xl animate-pulse" style={{animationDelay: '1s'}} />
             </div>
 
-            <h2 className="text-4xl font-bold text-white mb-4 transform hover:scale-110 transition-transform duration-300">
-              Report an Issue
-            </h2>
+            <div className="relative z-10">
+              <div className="mx-auto mb-8 w-20 h-20 flex items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-violet-500 shadow-2xl animate-float transform group-hover:rotate-[360deg] group-hover:scale-125 transition-all duration-700">
+                <FaCamera className="text-3xl text-white" />
+              </div>
 
-            <p className="text-gray-400 max-w-xl mx-auto mb-10">
-              Raise civic issues in seconds with photos, location,
-              and real-time updates.
-            </p>
+              <h2 className="text-4xl font-bold text-white mb-4 transform group-hover:scale-110 group-hover:text-blue-400 transition-all duration-500">
+                Report an Issue
+              </h2>
 
-            <button
-              onClick={() => navigate("/login")}
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white px-10 py-4 rounded-full font-semibold shadow-2xl hover:scale-125 hover:shadow-blue-500/50 transition-all duration-500 hover:rotate-2"
-            >
-              Submit Complaint
-              <FaArrowRight className="group-hover:translate-x-2 transition-transform" />
-            </button>
+              <p className="text-gray-400 max-w-xl mx-auto mb-10 group-hover:text-gray-300 transition-colors duration-300">
+                Raise civic issues in seconds with photos, location,
+                and real-time updates.
+              </p>
+
+              <button
+                onClick={() => navigate("/login")}
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white px-10 py-4 rounded-full font-semibold shadow-2xl hover:scale-125 hover:shadow-blue-500/50 hover:rotate-2 transition-all duration-500 relative overflow-hidden group/btn"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-blue-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500" />
+                <span className="relative z-10">Submit Complaint</span>
+                <FaArrowRight className="relative z-10 group-hover/btn:translate-x-2 transition-transform duration-300" />
+              </button>
+            </div>
           </div>
         </div>
 

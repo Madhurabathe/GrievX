@@ -146,3 +146,16 @@ export const getComplaintById = catchAsyncErrors(async (req, res, next) => {
 
   res.status(200).json({ success: true, complaint });
 });
+
+// Get public stats => GET /api/v1/complaints/stats/public
+export const getPublicStats = catchAsyncErrors(async (req, res, next) => {
+  const complaints = await Complaint.find();
+  console.log('Public stats - Total complaints found:', complaints.length);
+  const total = complaints.length;
+  const resolved = complaints.filter(c => c.status === 'Resolved').length;
+  const active = complaints.filter(c => c.status !== 'Resolved').length;
+  const citizens = new Set(complaints.map(c => c.user?.toString()).filter(Boolean)).size;
+  const stats = { total, resolved, active, citizens };
+  console.log('Public stats response:', stats);
+  res.status(200).json({ success: true, stats });
+});
