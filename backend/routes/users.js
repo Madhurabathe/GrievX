@@ -1,6 +1,6 @@
 import express from 'express'
-import { registerUser, loginUser, logoutUser, forgotPassword, resetPassword, getUserProfile, updateUserPassword} from "../controllers/userControllers.js"
-import {isAuthenticatedUser} from "../middlewares/auth.js"
+import { registerUser, loginUser, logoutUser, forgotPassword, resetPassword, getUserProfile, updateUserPassword, getAllUsers, updateUser, deleteUser} from "../controllers/userControllers.js"
+import {isAuthenticatedUser, authorizeRoles} from "../middlewares/auth.js"
 const router = express.Router();
 
 
@@ -24,6 +24,10 @@ router.route("/me").get(isAuthenticatedUser, getUserProfile);
 
 //Update User Password
 router.route("/password/update").put(isAuthenticatedUser, updateUserPassword);
+
+// Admin routes
+router.route("/users").get(isAuthenticatedUser, authorizeRoles('admin'), getAllUsers);
+router.route("/users/:id").put(isAuthenticatedUser, authorizeRoles('admin'), updateUser).delete(isAuthenticatedUser, authorizeRoles('admin'), deleteUser);
 
 //Export the router
 export default router;   

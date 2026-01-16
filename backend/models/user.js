@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "user",
     },
+    department: {
+      type: String,
+      enum: ["Sewage", "Electricity", "Road & Transport", "Disaster", "Miscellaneous"],
+    },
     resetPasswordToken: String,
     resetPasswordExpire: Date,
   },
@@ -38,13 +42,13 @@ const userSchema = new mongoose.Schema(
 
 // ************************************************************************************************************************
 
-// // Encrypting password before saving the user, see there is a problem below in userSchema.pre
-  userSchema.pre("save", async function (next) {
-  if (this.isModified("password")) {
-  
-
-  this.password = await bcrypt.hash(this.password, 10);
+// Encrypting password before saving the user
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) {
+    return next();
   }
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
 });
 
 

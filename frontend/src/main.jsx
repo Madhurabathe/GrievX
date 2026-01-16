@@ -11,6 +11,7 @@ import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import AdminDashboard from "./pages/AdminDashboard"; 
+import DepartmentDashboard from "./pages/DepartmentDashboard";
 import ChiefDashboard from "./pages/ChiefDashboard";
 // import ChangePassword from "./pages/ChangePassword";
 import CitizenDashboard from "./pages/CitizenDashboard";       
@@ -20,6 +21,7 @@ import PublicRoute from "./components/PublicRoute"
 import About from "./pages/About";
 import Faq from "./pages/Faq";
 import NotFound from "./pages/NotFound";
+import Track from "./pages/track";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -77,11 +79,19 @@ const router = createBrowserRouter([
           
         )
       },
+       {
+        path : "track",
+        element:(
+          
+            <Track/>
+        
+        )
+      },
 
       // Protected routes
       {
-        element: <ProtectedRoute allowedRoles={["chief", "admin"]} />,
-        children: [{ path: "dashboard", element: <ChiefDashboard /> }],
+        element: <ProtectedRoute allowedRoles={["admin"]} />,
+        children: [{ path: "dashboard", element: <DepartmentDashboard /> }],
       },
       {
         element: <ProtectedRoute allowedRoles={["citizen"]} />,

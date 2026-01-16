@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { FaChevronDown, FaQuestionCircle } from "react-icons/fa";
 
 const faqList = [
   {
@@ -42,33 +42,46 @@ export default function FAQ() {
   const toggle = (idx) => setOpen(open === idx ? -1 : idx);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-gray-100 py-12 px-4">
-      {/* Header */}
-      <div className="max-w-3xl mx-auto mb-12 text-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h1>
-        <p className="text-gray-600 text-lg">Find answers to common questions about GrievX</p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-violet-600/20" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-500/30 rounded-full blur-3xl" />
+        
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
+          <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-violet-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+            <FaQuestionCircle className="text-4xl text-white" />
+          </div>
+          <h1 className="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-blue-400 via-violet-400 to-emerald-400 bg-clip-text text-transparent mb-6">
+            Frequently Asked Questions
+          </h1>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">Find answers to common questions about GrievX</p>
+        </div>
       </div>
 
       {/* FAQ List */}
-      <div className="max-w-3xl mx-auto space-y-3">
-        {faqList.map((item, idx) => (
-          <div key={idx} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition">
-            <button
-              className="w-full flex justify-between items-center px-6 py-5 hover:bg-blue-50 transition"
-              onClick={() => toggle(idx)}
-              aria-expanded={open === idx}
-            >
-              <span className="text-lg font-semibold text-gray-900 text-left">{item.question}</span>
-              <FaChevronDown className={`text-blue-600 transition-transform ${open === idx ? 'rotate-180' : ''}`} />
-            </button>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-20 pt-8">
+        <div className="space-y-4">
+          {faqList.map((item, idx) => (
+            <div key={idx} className="group bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-blue-500/30 overflow-hidden hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300">
+              <button
+                className="w-full flex justify-between items-start gap-4 px-8 py-6 hover:bg-blue-500/10 transition text-left"
+                onClick={() => toggle(idx)}
+                aria-expanded={open === idx}
+              >
+                <span className="text-lg font-bold text-white flex-1">{item.question}</span>
+                <FaChevronDown className={`text-blue-400 text-xl transition-transform flex-shrink-0 mt-1 ${open === idx ? 'rotate-180' : ''}`} />
+              </button>
 
-            {open === idx && (
-              <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                <p className="text-gray-700 leading-relaxed">{item.answer}</p>
+              <div className={`overflow-hidden transition-all duration-300 ${open === idx ? 'max-h-96' : 'max-h-0'}`}>
+                <div className="px-8 py-6 bg-slate-900/50 border-t border-blue-500/20">
+                  <p className="text-gray-300 leading-relaxed">{item.answer}</p>
+                </div>
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

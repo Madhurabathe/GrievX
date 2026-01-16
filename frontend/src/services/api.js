@@ -108,6 +108,31 @@ class ApiService {
     });
   }
 
+  async addRating(id, rating) {
+    return this.request(`/complaints/${id}/rating`, {
+      method: 'PUT',
+      body: JSON.stringify({ rating }),
+    });
+  }
+
+  async sendMessage(id, message) {
+    return this.request(`/complaints/${id}/message`, {
+      method: 'PUT',
+      body: JSON.stringify({ message }),
+    });
+  }
+
+  async getComplaintById(id) {
+    return this.request(`/complaints/${id}`);
+  }
+
+  async addChatMessage(id, sender, message) {
+    return this.request(`/complaints/${id}/chat`, {
+      method: 'POST',
+      body: JSON.stringify({ sender, message }),
+    });
+  }
+
   async deleteComplaint(id) {
     return this.request(`/complaints/${id}`, {
       method: 'DELETE',

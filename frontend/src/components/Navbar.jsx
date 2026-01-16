@@ -52,7 +52,7 @@ export default function Navbar() {
           {/* Enhanced Logo */}
           <div className="flex items-center gap-3 group cursor-pointer" onClick={() => navigate('/')}>
             <div className="relative">
-              <img src="/logo.png" alt="GrievX Logo" className="h-12 w-12 object-contain rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300" />
+              <img src="/grievx_icon.png" alt="GrievX Logo" className="h-12 w-12 object-contain rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300" />
               <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-violet-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
             <div className="hidden sm:flex flex-col">
@@ -65,6 +65,9 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-2">
             <NavLink to="/" className={({ isActive }) => `${navLinkStyles} ${isActive ? activeLinkStyles : ""}`}>
               Home
+            </NavLink>
+            <NavLink to="/track" className={({ isActive }) => `${navLinkStyles} ${isActive ? activeLinkStyles : ""}`}>
+              Track
             </NavLink>
             <NavLink to="/faq" className={({ isActive }) => `${navLinkStyles} ${isActive ? activeLinkStyles : ""}`}>
               FAQ
@@ -190,6 +193,13 @@ export default function Navbar() {
                 className={({ isActive }) => `${navLinkStyles} block ${isActive ? activeLinkStyles : ""}`}
               >
                 FAQ
+              </NavLink>
+              <NavLink
+                to="/track"
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) => `${navLinkStyles} block ${isActive ? activeLinkStyles : ""}`}
+              >
+                Track
               </NavLink>
               <NavLink
                 to="/about"

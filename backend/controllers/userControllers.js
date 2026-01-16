@@ -158,6 +158,7 @@ export const getUserProfile = catchAsyncErrors(async(req, res) =>{
 
     res.status(200).json({
         user,
+        department: user?.department,
     });
 });
 
@@ -180,3 +181,24 @@ export const updateUserPassword = catchAsyncErrors(async(req, res, next)=>{
     })
     
 })
+
+// Get all users - Admin
+export const getAllUsers = catchAsyncErrors(async(req, res) =>{
+    const users = await User.find();
+    res.status(200).json({ users });
+});
+
+// Update user - Admin
+export const updateUser = catchAsyncErrors(async(req, res, next) =>{
+    const { name, email, role } = req.body;
+    const user = await User.findByIdAndUpdate(req.params.id, { name, email, role }, { new: true, runValidators: true });
+    if (!user) return next(new ErrorHandler('User not found', 404));
+    res.status(200).json({ user });
+});
+
+// Delete user - Admin
+export const deleteUser = catchAsyncErrors(async(req, res, next) =>{
+    const user = await User.findByIdAndDelete(req.params.id);
+    if (!user) return next(new ErrorHandler('User not found', 404));
+    res.status(200).json({ success: true });
+});

@@ -56,8 +56,8 @@ export default function Register() {
     gender: "",
     dob: "",
     state: "Maharashtra",
-    district: "",
-    taluka: "",
+    district: "Buldhana",
+    taluka: "Shegaon",
     profilePic: "",
   });
   const [previewPic, setPreviewPic] = useState("");
@@ -88,7 +88,7 @@ export default function Register() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!form.name || !form.email || !form.password || !form.phone || !form.address || !form.district || !form.taluka || !form.gender || !form.dob) {
+    if (!form.name || !form.email || !form.password || !form.phone || !form.address || !form.gender || !form.dob) {
       setError("Please fill all required fields.");
       return;
     }
@@ -270,34 +270,25 @@ export default function Register() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">District *</label>
+                  <label className="block text-sm font-semibold text-slate-300 mb-2">District</label>
                   <select
                     name="district"
                     value={form.district}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all backdrop-blur-sm"
+                    disabled
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white backdrop-blur-sm opacity-50"
                   >
-                    <option value="" className="bg-slate-800 text-white">Select District</option>
-                    {Object.keys(districtsData).map((dist) => (
-                      <option key={dist} value={dist} className="bg-slate-800 text-white">{dist}</option>
-                    ))}
+                    <option value="Buldhana">Buldhana</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-300 mb-2">Taluka *</label>
+                  <label className="block text-sm font-semibold text-slate-300 mb-2">Taluka</label>
                   <select
                     name="taluka"
                     value={form.taluka}
-                    onChange={handleChange}
-                    required
-                    disabled={!form.district}
-                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all backdrop-blur-sm disabled:opacity-50"
+                    disabled
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white backdrop-blur-sm opacity-50"
                   >
-                    <option value="" className="bg-slate-800 text-white">Select Taluka</option>
-                    {talukaOptions.map((tal) => (
-                      <option key={tal} value={tal} className="bg-slate-800 text-white">{tal}</option>
-                    ))}
+                    <option value="Shegaon">Shegaon</option>
                   </select>
                 </div>
               </div>

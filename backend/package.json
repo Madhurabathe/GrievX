@@ -8,7 +8,9 @@
     "start": "node app.js",
     "dev": "set NODE_ENV=development && nodemon app.js",
     "dev:unix": "NODE_ENV=development nodemon app.js",
-    "prod": "set NODE_ENV=production && nodemon app.js"
+    "prod": "set NODE_ENV=production && nodemon app.js",
+    "seed:admins": "node seedAdmins.js",
+    "migrate:ids": "node migrateComplaintIds.js"
   },
   "author": "Vedant Dhepe",
   "license": "ISC",
